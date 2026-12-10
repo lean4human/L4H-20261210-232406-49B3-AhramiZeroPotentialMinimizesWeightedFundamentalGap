@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232406-49B3-AhramiZeroPotentialMinimizesWeightedFundamentalGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive concave weight $w$ on $[0,\\pi]$. Let $\\lambda_1(V,w)<\\lambda_2(V,w)$ be the first two eigenvalues of the weighted Dirichlet problem\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\nWrite $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$. Does the zero potential minimize the fundamental spectral gap over the convex potential class in Definition 3.1? In the displayed form of Open Problem 3.3, is\n\n$$\\Gamma[V,w]\\geq\\Gamma[0,w]$$\n\nfor every admissible convex potential $V$?",
+          "title": "Does the zero potential minimize the weighted fundamental spectral gap?",
+          "value": "This question tests whether the classical unweighted extremum persists for positive concave weights in a one-dimensional Dirichlet problem. It isolates the proposed comparison at a fixed weight."
+        },
+        "zh": {
+          "statement": "固定 $[0,\\pi]$ 上的正凹权重 $w$，考虑带权狄利克雷问题\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\n设 $\\lambda_1(V,w)<\\lambda_2(V,w)$ 是前两个特征值，记 $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$。在定义 3.1 的凸势函数类中，零势能否使基本谱隙达到最小？开放问题 3.3 问的是下面的不等式是否对每个容许的凸势 $V$ 都成立。\n\n$$\\Gamma[V,w]\\geq\\Gamma[0,w]$$",
+          "title": "零势能否使带权基本谱隙达到最小？",
+          "value": "此题考察一维狄利克雷问题中的经典无权极值结论能否推广到正凹权重，所比较的是固定同一权重时不同凸势产生的基本谱隙。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammed Ahrami"
+        ],
+        "locator": "arXiv:2605.24560v1, Section 3.2, Open Problem 3.3, p. 10",
+        "path": "README.md",
+        "prior_credit": "Mohammed Ahrami posed the comparison in the first arXiv version. Ahrami cites Lavine for the unweighted result. Trureturing supplied a formal counterexample to the zero-potential comparison.",
+        "revision": "d26509519b3dcba79cd836206b0f0b3d874ade09",
+        "sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c"
+      },
+      "state": "preparing",
+      "target_digest": "d84f1aeef0fedc41ae8918915889febc52b57f7e6d5d0b9eaeb1e29f5967df48"
+    }
+  }
 }
