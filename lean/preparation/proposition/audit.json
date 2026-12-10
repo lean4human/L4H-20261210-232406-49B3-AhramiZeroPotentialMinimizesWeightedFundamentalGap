@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds hold at both endpoints and may be equal, as in the constant positive weight case. The real upper bound is automatically finite.",
+      "clause": "interval-and-weight",
+      "conclusion": "The same given weight enters both eigenvalue problems. Fixing the weight in the prose expresses that the comparison is applied separately to each admissible weight.",
+      "definitions": "The interval is the closed real interval from zero to pi. The class requires bounded measurability on its subtype, concavity there and the stipulated pointwise inequalities.",
+      "dependencies": "The Lean fragment uses the interval subtype for measurability and the Mathlib concavity predicate on the full interval.",
+      "hypotheses": "The claim requires both real bounds to be positive. The inequalities force them into the stated order on the nonempty interval, with a uniform positive lower bound for the weight.",
+      "nonvacuity": "The constant one weight satisfies the class using unit bounds. This also exhibits the unweighted setting as an admitted specialization.",
+      "quantifiers": "The weight and its real lower and upper bounds are universally quantified. The pointwise inequalities range over every point of the closed interval.",
+      "scope_and_credit": "Ahrami’s Definition 3.1 gives the concave weight class and Open Problem 3.3 uses a positive concave weight. The theorem on a restricted affine class lies outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed interval includes both endpoint values. The zero potential is admissible for every permitted cap and the allowed infinite cap preserves boundedness.",
+      "clause": "convex-potential",
+      "conclusion": "All potentials in the defined class are tested in the comparison, including affine potentials and the zero potential.",
+      "definitions": "The potential class combines bounded measurable restriction, convexity on the interval and bounds on values embedded into the reals with a top element.",
+      "dependencies": "This clause uses Mathlib’s convexity on a set, measurable subtype maps, and order on reals with a top element.",
+      "hypotheses": "The potential is nonnegative and the cap must exceed one. Taking the cap to be top still leaves boundedness and measurability as explicit conditions.",
+      "nonvacuity": "The identically zero potential is convex, bounded and measurable, and meets both inequalities at every interval point.",
+      "quantifiers": "The claim ranges over every real potential and every permitted upper cap. The lower and upper inequalities are required at every point of the interval.",
+      "scope_and_credit": "Ahrami’s Definition 3.1 supplies the convex class with its upper cap and Definition 3.2 supplies bounded measurability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trials vanish outside the open interval, including at both endpoints. Their derivatives in the energy are taken within the closed interval.",
+      "clause": "weighted-dirichlet-operator",
+      "conclusion": "The energy and weighted mass define the two sides of the min–max comparison for the weighted Dirichlet operator displayed in the manuscript.",
+      "definitions": "Integration by parts with zero Dirichlet traces gives derivative energy and potential energy on the left and weighted mass on the eigenvalue side of the variational encoding.",
+      "dependencies": "Mathlib provides the derivative within a set, restriction of regularity to an interval and the real interval integral of both forms.",
+      "hypotheses": "Trial regularity is imposed on the interval, where the potential and weight satisfy their bounded measurable class requirements and the weight has a positive lower bound.",
+      "nonvacuity": "Nonzero Dirichlet trial functions exist. The positive lower bound on the weight gives a strictly positive weighted mass for such a trial.",
+      "quantifiers": "The two boundary values apply to each allowed trial function. The same functions representing potential and weight enter the forms pointwise across the interval.",
+      "scope_and_credit": "The operator and zero endpoint conditions come from Ahrami’s equations (1) and (3). The form and trial representation is the frozen target’s variational encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift in dimension excludes dimension zero. The inequality is defined on the zero trial function without dividing by its zero weighted mass.",
+      "clause": "variational-eigenvalues",
+      "conclusion": "The greatest lower bound at dimension one more than the Lean index is the corresponding real eigenvalue, with index zero corresponding to dimension one.",
+      "definitions": "The set of form bounds consists of upper bounds for the Rayleigh quotients on some trial space of the given dimension. The greatest lower bound gives the corresponding min–max value.",
+      "dependencies": "The target uses real submodules, finite-dimensional rank, interval integral quadratic forms and the order-theoretic greatest lower bound.",
+      "hypotheses": "The subspace is finite dimensional over the reals, and both the Dirichlet condition and the energy bound are imposed on each member.",
+      "nonvacuity": "Nonemptiness and boundedness below of the form-bound set are explicit in the spectrum definition and must hold at each index.",
+      "quantifiers": "For each positive dimension, a real number belongs to the set if there exists a trial subspace of precisely that dimension satisfying the bound for every member.",
+      "scope_and_credit": "Ahrami supplies the operator and numbered eigenvalues in Section 2. The frozen manuscript specifies the equivalent variational form and its trial-space convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first spectral entry is a positive real number at index zero. The asymptotic unboundedness condition concerns arbitrarily large real thresholds.",
+      "clause": "spectra-exist",
+      "conclusion": "Both the input potential and the zero potential must have a spectrum at the same weight, with existence conjunctive to the gap assertion.",
+      "definitions": "A spectrum here is a positive strictly increasing sequence that eventually exceeds every real threshold, with each term the specified greatest lower bound.",
+      "dependencies": "Mathlib provides strict monotonicity and greatest lower bounds, while the existence statements use ordinary real sequences indexed by natural numbers.",
+      "hypotheses": "The spectral requirement is inside the implications from the quantitative coefficient bounds and membership in the two classes.",
+      "nonvacuity": "Each min–max set must be nonempty and bounded below. Additionally, the main proposition itself supplies both sequences, which excludes an empty-spectrum reading.",
+      "quantifiers": "The target requires an eigenvalue sequence for each of the two potentials for every admissible input. The comparison then ranges over any two sequences satisfying these definitions.",
+      "scope_and_credit": "Ahrami’s Section 2 describes the discrete spectrum and ordered simple eigenvalues. The frozen manuscript expressly includes both spectra as part of the Lean proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one represent the first and second positive-dimensional trial-space problems respectively. Their strict order gives a strictly positive gap.",
+      "clause": "fundamental-gap",
+      "conclusion": "The target compares the differences rather than the individual eigenvalues, preserving the invariant used in the source question.",
+      "definitions": "The fundamental gap is the second eigenvalue minus the first. The source labels these one and two, and Lean labels their sequence entries zero and one.",
+      "dependencies": "This clause uses natural-number indexing, real subtraction, strict monotonicity and the preceding min–max spectrum definition.",
+      "hypotheses": "The associated spectrum has the real min–max values in strictly increasing order, so the designated first two entries are distinct and ordered.",
+      "nonvacuity": "There are two such entries in any admitted spectrum, and the proposition requires spectra to exist for both potentials under consideration.",
+      "quantifiers": "For each of the two specified spectra, the fundamental gap uses the first and second eigenvalues at that potential and the fixed weight.",
+      "scope_and_credit": "The fundamental gap formula is given in Ahrami’s introduction and on page 3. The formal counterexample contributes the later comparison of two gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the case of zero input potential, giving equality by uniqueness of real greatest lower bounds. Neither inequality is written as a strict one.",
+      "clause": "comparison-with-zero",
+      "conclusion": "The Lean inequality puts the zero-potential gap on the left of an at-most sign, which is the same direction as the paper puts the input gap on the left of an at-least sign.",
+      "definitions": "The reference spectrum uses the identically zero potential with the same weight. The two computed gaps use the same second-minus-first convention.",
+      "dependencies": "The target itself relies on the trial, form, spectrum and gap definitions. The eventual Solution uses the fixed upstream theorem of the literal negation.",
+      "hypotheses": "The implication chain fixes the allowed bounds and coefficient classes before requiring both spectra and the inequality.",
+      "nonvacuity": "The proposition demands existence of both spectra. In the fixed refutation these existentials furnish the spectra to which the strict reverse gap comparison is applied.",
+      "quantifiers": "The statement is universal in the admissible weights and potentials. After fixing such a pair it asserts the inequality for any valid matching spectra.",
+      "scope_and_credit": "This clause follows Ahrami’s displayed Open Problem 3.3. The later Trureturing declaration settles this comparison. Conjecture 3.1 and the affine threshold question have separate source wording and scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f23f00d316401549e3bed37da4eca68caac762b3f3e39a9ebd43486c36c55d47",
+  "repository": "lean4human/L4H-20261210-232406-49B3-AhramiZeroPotentialMinimizesWeightedFundamentalGap",
+  "reviewer_operation": "site-review-I82DbTc6SjhEw-lt1Q4G4DjtYI67yAwEHN9fJUSmoYY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the pinned first version, with the operator and ordered eigenvalues in Sections 1 and 2, the admissible classes in Definitions 3.1 and 3.2, and the complete prompt and display of Open Problem 3.3 on page 10. The seven anchors cover the admissible functions and bounds, the weighted form and endpoints, the variational eigenvalue indices, existence of both spectra, the gap, and the universal inequality with zero at the same weight. The variational definition is the frozen manuscript’s formulation of the paper’s weighted Dirichlet spectrum. The paper’s wording about constant potentials is resolved here by its explicit zero-potential display. The two other prompts concern minimizer rigidity and the affine-weight threshold.",
+  "source_digest": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c",
+  "target_id": "proposition"
+}

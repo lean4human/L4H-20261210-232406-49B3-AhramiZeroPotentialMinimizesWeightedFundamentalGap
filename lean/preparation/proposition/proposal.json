@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the bounded measurable classes in Section 2 and Definitions 3.1–3.2. On $I=[0,\\pi]$, the potential $V$ is convex and satisfies $0\\leq V\\leq M$ for some $1<M\\leq\\infty$. The weight $w$ is concave and satisfies $0<N_{<}\\leq w\\leq N_{>}<\\infty$.",
+      "id": "interval-and-weight",
+      "lean_fragment": "let interval : Set ℝ := Icc 0 Real.pi\n  let boundedMeasurable (f : ℝ → ℝ) : Prop :=\n    Measurable (fun x : interval => f x) ∧\n      ∃ B : ℝ, ∀ x : ℝ, x ∈ interval → |f x| ≤ B\n  let potentialClass (M : WithTop ℝ) (V : ℝ → ℝ) : Prop :=\n    boundedMeasurable V ∧ ConvexOn ℝ interval V ∧\n      ∀ x : ℝ, x ∈ interval → 0 ≤ V x ∧ (V x : WithTop ℝ) ≤ M\n  let weightClass (Nlo Nhi : ℝ) (w : ℝ → ℝ) : Prop :=\n    boundedMeasurable w ∧ ConcaveOn ℝ interval w ∧\n      ∀ x : ℝ, x ∈ interval → Nlo ≤ w x ∧ w x ≤ Nhi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the bounded measurable classes in Section 2 and Definitions 3.1–3.2. On $I=[0,\\pi]$, the potential $V$ is convex and satisfies $0\\leq V\\leq M$ for some $1<M\\leq\\infty$. The weight $w$ is concave and satisfies $0<N_{<}\\leq w\\leq N_{>}<\\infty$.",
+      "id": "convex-potential",
+      "lean_fragment": "let boundedMeasurable (f : ℝ → ℝ) : Prop :=\n    Measurable (fun x : interval => f x) ∧\n      ∃ B : ℝ, ∀ x : ℝ, x ∈ interval → |f x| ≤ B\n  let potentialClass (M : WithTop ℝ) (V : ℝ → ℝ) : Prop :=\n    boundedMeasurable V ∧ ConvexOn ℝ interval V ∧\n      ∀ x : ℝ, x ∈ interval → 0 ≤ V x ∧ (V x : WithTop ℝ) ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1(V,w)<\\lambda_2(V,w)$ be the first two eigenvalues of the weighted Dirichlet problem\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$",
+      "id": "weighted-dirichlet-operator",
+      "lean_fragment": "let dirichletTrial (u : ℝ → ℝ) : Prop :=\n    ContDiffOn ℝ 1 u interval ∧\n      ∀ x : ℝ, x ∉ Ioo 0 Real.pi → u x = 0\n  let energy (V u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, (derivWithin u interval x) ^ 2 + V x * (u x) ^ 2\n  let weightedMass (w u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, w x * (u x) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the min–max formulation use $C^1$ trial functions on $I$ that vanish at both endpoints and are extended by zero off $I$. For each $n\\geq 1$, the $n$th eigenvalue is the greatest lower bound of the real numbers $r$ for which some $n$-dimensional real trial subspace satisfies\n\n$$\\int_0^\\pi\\bigl(|u'(x)|^2+V(x)|u(x)|^2\\bigr)\\,dx\\leq r\\int_0^\\pi w(x)|u(x)|^2\\,dx$$\n\nfor every $u$ in that subspace.",
+      "id": "variational-eigenvalues",
+      "lean_fragment": "let dirichletTrial (u : ℝ → ℝ) : Prop :=\n    ContDiffOn ℝ 1 u interval ∧\n      ∀ x : ℝ, x ∉ Ioo 0 Real.pi → u x = 0\n  let energy (V u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, (derivWithin u interval x) ^ 2 + V x * (u x) ^ 2\n  let weightedMass (w u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, w x * (u x) ^ 2\n  let minmaxUpperBounds (V w : ℝ → ℝ) (n : ℕ) : Set ℝ :=\n    {r | ∃ L : Submodule ℝ (ℝ → ℝ),\n      FiniteDimensional ℝ L ∧ Module.finrank ℝ L = n ∧\n      (∀ u : ℝ → ℝ, u ∈ L → dirichletTrial u) ∧\n      (∀ u : ℝ → ℝ, u ∈ L → energy V u ≤ r * weightedMass w u)}\n  let isSpectrum (V w : ℝ → ℝ) (e : ℕ → ℝ) : Prop :=\n    (∀ n : ℕ, 0 < e n) ∧ StrictMono e ∧\n      (∀ R : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → R < e n) ∧\n      ∀ n : ℕ,\n        (minmaxUpperBounds V w (n + 1)).Nonempty ∧\n        BddBelow (minmaxUpperBounds V w (n + 1)) ∧\n        IsGLB (minmaxUpperBounds V w (n + 1)) (e n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target asserts the existence of both positive, strictly increasing, unbounded min–max spectra, for $V$ and for the zero potential at the same $w$, and compares their gaps.",
+      "id": "spectra-exist",
+      "lean_fragment": "let isSpectrum (V w : ℝ → ℝ) (e : ℕ → ℝ) : Prop :=\n    (∀ n : ℕ, 0 < e n) ∧ StrictMono e ∧\n      (∀ R : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → R < e n) ∧\n      ∀ n : ℕ,\n        (minmaxUpperBounds V w (n + 1)).Nonempty ∧\n        BddBelow (minmaxUpperBounds V w (n + 1)) ∧\n        IsGLB (minmaxUpperBounds V w (n + 1)) (e n)\n  let gap (e : ℕ → ℝ) : ℝ := e 1 - e 0\n  ∀ (M : WithTop ℝ) (Nlo Nhi : ℝ) (V w : ℝ → ℝ),\n    (1 : WithTop ℝ) < M → 0 < Nlo → 0 < Nhi →\n    potentialClass M V → weightClass Nlo Nhi w →\n    ((∃ e : ℕ → ℝ, isSpectrum V w e) ∧\n      (∃ e0 : ℕ → ℝ, isSpectrum (fun _ => 0) w e0)) ∧\n    ∀ (e e0 : ℕ → ℝ),\n      isSpectrum V w e → isSpectrum (fun _ => 0) w e0 → gap e0 ≤ gap e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1(V,w)<\\lambda_2(V,w)$ be the first two eigenvalues of the weighted Dirichlet problem\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\nWrite $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$.",
+      "id": "fundamental-gap",
+      "lean_fragment": "let isSpectrum (V w : ℝ → ℝ) (e : ℕ → ℝ) : Prop :=\n    (∀ n : ℕ, 0 < e n) ∧ StrictMono e ∧\n      (∀ R : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → R < e n) ∧\n      ∀ n : ℕ,\n        (minmaxUpperBounds V w (n + 1)).Nonempty ∧\n        BddBelow (minmaxUpperBounds V w (n + 1)) ∧\n        IsGLB (minmaxUpperBounds V w (n + 1)) (e n)\n  let gap (e : ℕ → ℝ) : ℝ := e 1 - e 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a positive concave weight $w$ on $[0,\\pi]$. Let $\\lambda_1(V,w)<\\lambda_2(V,w)$ be the first two eigenvalues of the weighted Dirichlet problem\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\nWrite $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$. Does the zero potential minimize the fundamental spectral gap over the convex potential class in Definition 3.1? In the displayed form of Open Problem 3.3, is\n\n$$\\Gamma[V,w]\\geq\\Gamma[0,w]$$\n\nfor every admissible convex potential $V$?",
+      "id": "comparison-with-zero",
+      "lean_fragment": "∀ (M : WithTop ℝ) (Nlo Nhi : ℝ) (V w : ℝ → ℝ),\n    (1 : WithTop ℝ) < M → 0 < Nlo → 0 < Nhi →\n    potentialClass M V → weightClass Nlo Nhi w →\n    ((∃ e : ℕ → ℝ, isSpectrum V w e) ∧\n      (∃ e0 : ℕ → ℝ, isSpectrum (fun _ => 0) w e0)) ∧\n    ∀ (e e0 : ℕ → ℝ),\n      isSpectrum V w e → isSpectrum (fun _ => 0) w e0 → gap e0 ≤ gap e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d26509519b3dcba79cd836206b0f0b3d874ade09",
+  "reading": {
+    "en": {
+      "contribution": "The target states the weighted Dirichlet comparison as a variational min–max proposition. It requires both spectra to exist and compares their first two eigenvalues at the same weight. The fixed Trureturing counterexample makes the gap for an affine convex potential strictly smaller than the gap for zero.",
+      "credit": "Mohammed Ahrami posed Open Problem 3.3 in the first version of his 2026 preprint and credited Richard Lavine for the unweighted theorem. Trureturing supplied the later formal refutation of the displayed zero-potential comparison.",
+      "motivation": "Lavine’s unweighted theorem gives a sharp lower bound for the gap between the first two eigenvalues among convex potentials. Ahrami asks whether the comparison with the zero potential persists under a fixed positive concave weight.",
+      "statement": "Fix a positive concave weight $w$ on $[0,\\pi]$. Let $\\lambda_1(V,w)<\\lambda_2(V,w)$ be the first two eigenvalues of the weighted Dirichlet problem\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\nWrite $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$. Does the zero potential minimize the fundamental spectral gap over the convex potential class in Definition 3.1? In the displayed form of Open Problem 3.3, is\n\n$$\\Gamma[V,w]\\geq\\Gamma[0,w]$$\n\nfor every admissible convex potential $V$?",
+      "title": "Does the zero potential minimize the weighted fundamental spectral gap?"
+    },
+    "zh": {
+      "contribution": "形式化采用带权狄利克雷问题的极小极大谱，要求一般凸势和零势的谱均存在，并在同一权重下比较前两个特征值之差。Trureturing 的固定反例中，仿射凸势的谱隙严格小于零势的谱隙。",
+      "credit": "穆罕默德·阿赫拉米在其二〇二六年预印本第一版提出开放问题三点三，并引用理查德·拉文的无权定理。Trureturing 随后给出了针对原文所列零势比较式的形式化否证。",
+      "motivation": "拉文的经典无权定理给出了凸势下基本谱隙的下界。阿赫拉米据此追问，在固定同一个正凹权重时，零势是否仍使基本谱隙最小。",
+      "statement": "固定 $[0,\\pi]$ 上的正凹权重 $w$，考虑带权狄利克雷问题\n\n$$-u''(x)+V(x)u(x)=\\lambda w(x)u(x),\\qquad u(0)=u(\\pi)=0.$$\n\n设 $\\lambda_1(V,w)<\\lambda_2(V,w)$ 是前两个特征值，记 $\\Gamma[V,w]=\\lambda_2(V,w)-\\lambda_1(V,w)$。在定义 3.1 的凸势函数类中，零势能否使基本谱隙达到最小？开放问题 3.3 问的是下面的不等式是否对每个容许的凸势 $V$ 都成立。\n\n$$\\Gamma[V,w]\\geq\\Gamma[0,w]$$",
+      "title": "零势能否使带权基本谱隙达到最小？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232406-49B3-AhramiZeroPotentialMinimizesWeightedFundamentalGap",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included in the coefficient bounds and carry zero Dirichlet values. The zero potential belongs to the admissible class, the infinite potential cap keeps the boundedness condition, and a constant positive weight is permitted.",
+    "correspondence": {
+      "conclusion": "For every admissible input, both min–max spectra exist. Their zero-based first gap is the second entry minus the first, and the zero-potential gap is at most the gap for the input potential.",
+      "correspondence": "The energy contains the derivative square plus the potential term. The weighted mass puts the given weight on the eigenvalue side. Greatest lower bounds of form bounds reproduce the variational eigenvalues, with index zero matched to the paper’s first eigenvalue.",
+      "definitions": "The weighted Dirichlet operator and gap are from Sections 1 and 2. Definitions 3.1 and 3.2 specify the coefficient classes and boundary conditions. The frozen target recasts the eigenvalues using real Dirichlet trial spaces, energy and weighted mass.",
+      "hypotheses": "Both coefficients are bounded and measurable on the closed interval. The potential is nonnegative, convex and capped by a bound greater than one, which can be infinite. The concave weight is between positive finite real bounds.",
+      "reviewer": "site-review-I82DbTc6SjhEw-lt1Q4G4DjtYI67yAwEHN9fJUSmoYY",
+      "scope": "The review follows the inequality displayed in Open Problem 3.3. Conjecture 3.1 and the question about the threshold in Theorem 3.2 are separate prompts. Lavine’s unweighted theorem is background and Trureturing’s later refutation concerns the displayed comparison.",
+      "source_statement": "Mohammed Ahrami, arXiv:2605.24560v1, Section 3.2, Open Problem 3.3, page 10, displays the gap for each convex potential as at least the gap for zero at the same positive concave weight."
+    },
+    "dependencies": "The target uses Mathlib for closed intervals, measurable maps, convexity, differentiability, interval integrals, finite-dimensional subspaces and greatest lower bounds. The pinned upstream certificate is a dependency of the separate Solution file.",
+    "domains": "Coefficients and trials use real functions, with hypotheses on the closed interval from zero to pi. Trial spaces are finite dimensional over the reals, and a zero-based natural index identifies each real eigenvalue.",
+    "nonvacuity": "The coefficient classes contain zero potential and constant positive weights. Every spectral entry uses a nonempty lower-bounded set. Existence of both spectra is a conjunct of the target, so the universal gap assertion cannot hold solely through missing spectra.",
+    "preparer": "site-publication-d26509519b3dcba79cd836206b0f0b3d874ade09",
+    "reviewer": "site-review-I82DbTc6SjhEw-lt1Q4G4DjtYI67yAwEHN9fJUSmoYY",
+    "source_sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c",
+    "target_digest": "d84f1aeef0fedc41ae8918915889febc52b57f7e6d5d0b9eaeb1e29f5967df48"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Ahrami"
+    ],
+    "locator": "arXiv:2605.24560v1, Section 3.2, Open Problem 3.3, p. 10",
+    "path": "README.md",
+    "prior_credit": "Mohammed Ahrami posed the comparison in the first arXiv version. Ahrami cites Lavine for the unweighted result. Trureturing supplied a formal counterexample to the zero-potential comparison.",
+    "revision": "d26509519b3dcba79cd836206b0f0b3d874ade09",
+    "sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c"
+  },
+  "source_digest": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c",
+  "sources": {
+    "README.md": {
+      "sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set MeasureTheory\n\ndef wishpool_target_prop : Prop :=\n  let interval : Set ℝ := Icc 0 Real.pi\n  let boundedMeasurable (f : ℝ → ℝ) : Prop :=\n    Measurable (fun x : interval => f x) ∧\n      ∃ B : ℝ, ∀ x : ℝ, x ∈ interval → |f x| ≤ B\n  let potentialClass (M : WithTop ℝ) (V : ℝ → ℝ) : Prop :=\n    boundedMeasurable V ∧ ConvexOn ℝ interval V ∧\n      ∀ x : ℝ, x ∈ interval → 0 ≤ V x ∧ (V x : WithTop ℝ) ≤ M\n  let weightClass (Nlo Nhi : ℝ) (w : ℝ → ℝ) : Prop :=\n    boundedMeasurable w ∧ ConcaveOn ℝ interval w ∧\n      ∀ x : ℝ, x ∈ interval → Nlo ≤ w x ∧ w x ≤ Nhi\n  let dirichletTrial (u : ℝ → ℝ) : Prop :=\n    ContDiffOn ℝ 1 u interval ∧\n      ∀ x : ℝ, x ∉ Ioo 0 Real.pi → u x = 0\n  let energy (V u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, (derivWithin u interval x) ^ 2 + V x * (u x) ^ 2\n  let weightedMass (w u : ℝ → ℝ) : ℝ :=\n    ∫ x in (0 : ℝ)..Real.pi, w x * (u x) ^ 2\n  let minmaxUpperBounds (V w : ℝ → ℝ) (n : ℕ) : Set ℝ :=\n    {r | ∃ L : Submodule ℝ (ℝ → ℝ),\n      FiniteDimensional ℝ L ∧ Module.finrank ℝ L = n ∧\n      (∀ u : ℝ → ℝ, u ∈ L → dirichletTrial u) ∧\n      (∀ u : ℝ → ℝ, u ∈ L → energy V u ≤ r * weightedMass w u)}\n  let isSpectrum (V w : ℝ → ℝ) (e : ℕ → ℝ) : Prop :=\n    (∀ n : ℕ, 0 < e n) ∧ StrictMono e ∧\n      (∀ R : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → R < e n) ∧\n      ∀ n : ℕ,\n        (minmaxUpperBounds V w (n + 1)).Nonempty ∧\n        BddBelow (minmaxUpperBounds V w (n + 1)) ∧\n        IsGLB (minmaxUpperBounds V w (n + 1)) (e n)\n  let gap (e : ℕ → ℝ) : ℝ := e 1 - e 0\n  ∀ (M : WithTop ℝ) (Nlo Nhi : ℝ) (V w : ℝ → ℝ),\n    (1 : WithTop ℝ) < M → 0 < Nlo → 0 < Nhi →\n    potentialClass M V → weightClass Nlo Nhi w →\n    ((∃ e : ℕ → ℝ, isSpectrum V w e) ∧\n      (∃ e0 : ℕ → ℝ, isSpectrum (fun _ => 0) w e0)) ∧\n    ∀ (e e0 : ℕ → ℝ),\n      isSpectrum V w e → isSpectrum (fun _ => 0) w e0 → gap e0 ≤ gap e\n",
+    "state": "preparing",
+    "target_digest": "d84f1aeef0fedc41ae8918915889febc52b57f7e6d5d0b9eaeb1e29f5967df48"
+  },
+  "target_id": "proposition"
+}
