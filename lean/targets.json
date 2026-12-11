@@ -24,6 +24,30 @@
           "value": "此题考察一维狄利克雷问题中的经典无权极值结论能否推广到正凹权重，所比较的是固定同一权重时不同凸势产生的基本谱隙。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included in the coefficient bounds and carry zero Dirichlet values. The zero potential belongs to the admissible class, the infinite potential cap keeps the boundedness condition, and a constant positive weight is permitted.",
+        "correspondence": {
+          "conclusion": "For every admissible input, both min–max spectra exist. Their zero-based first gap is the second entry minus the first, and the zero-potential gap is at most the gap for the input potential.",
+          "correspondence": "The energy contains the derivative square plus the potential term. The weighted mass puts the given weight on the eigenvalue side. Greatest lower bounds of form bounds reproduce the variational eigenvalues, with index zero matched to the paper’s first eigenvalue.",
+          "definitions": "The weighted Dirichlet operator and gap are from Sections 1 and 2. Definitions 3.1 and 3.2 specify the coefficient classes and boundary conditions. The frozen target recasts the eigenvalues using real Dirichlet trial spaces, energy and weighted mass.",
+          "hypotheses": "Both coefficients are bounded and measurable on the closed interval. The potential is nonnegative, convex and capped by a bound greater than one, which can be infinite. The concave weight is between positive finite real bounds.",
+          "reviewer": "site-review-I82DbTc6SjhEw-lt1Q4G4DjtYI67yAwEHN9fJUSmoYY",
+          "scope": "The review follows the inequality displayed in Open Problem 3.3. Conjecture 3.1 and the question about the threshold in Theorem 3.2 are separate prompts. Lavine’s unweighted theorem is background and Trureturing’s later refutation concerns the displayed comparison.",
+          "source_statement": "Mohammed Ahrami, arXiv:2605.24560v1, Section 3.2, Open Problem 3.3, page 10, displays the gap for each convex potential as at least the gap for zero at the same positive concave weight."
+        },
+        "dependencies": "The target uses Mathlib for closed intervals, measurable maps, convexity, differentiability, interval integrals, finite-dimensional subspaces and greatest lower bounds. The pinned upstream certificate is a dependency of the separate Solution file.",
+        "domains": "Coefficients and trials use real functions, with hypotheses on the closed interval from zero to pi. Trial spaces are finite dimensional over the reals, and a zero-based natural index identifies each real eigenvalue.",
+        "evidence": {
+          "audit_sha256": "161b68506e66d0f55e959ca4e750da783333ea32fff532282ac0f854f5c50bbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f23f00d316401549e3bed37da4eca68caac762b3f3e39a9ebd43486c36c55d47"
+        },
+        "nonvacuity": "The coefficient classes contain zero potential and constant positive weights. Every spectral entry uses a nonempty lower-bounded set. Existence of both spectra is a conjunct of the target, so the universal gap assertion cannot hold solely through missing spectra.",
+        "preparer": "site-publication-d26509519b3dcba79cd836206b0f0b3d874ade09",
+        "reviewer": "site-review-I82DbTc6SjhEw-lt1Q4G4DjtYI67yAwEHN9fJUSmoYY",
+        "source_sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c",
+        "target_digest": "d84f1aeef0fedc41ae8918915889febc52b57f7e6d5d0b9eaeb1e29f5967df48"
+      },
       "source": {
         "authors": [
           "Mohammed Ahrami"
@@ -34,7 +58,7 @@
         "revision": "d26509519b3dcba79cd836206b0f0b3d874ade09",
         "sha256": "5d41d81ac0f1fa2abbe51ea97a879a0d69ee250174b3d853acc0858fc6fec01c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d84f1aeef0fedc41ae8918915889febc52b57f7e6d5d0b9eaeb1e29f5967df48"
     }
   }
